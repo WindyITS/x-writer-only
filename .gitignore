@@ -1,0 +1,9 @@
+node_modules/
+package-lock.json
+.DS_Store
+*.log
+.playwright/
+.playwright-*/
+scripts/probe-ext.mjs
+scripts/debug-inject.mjs
+

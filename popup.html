@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>X Writer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="popup-header">
+      <img src="icons/icon48.png" alt="" width="28" height="28" />
+      <div>
+        <h1>X Writer</h1>
+        <p>Write-only workspace for X</p>
+      </div>
+    </header>
+
+    <section class="popup-card">
+      <label class="toggle-row" for="enabled-toggle">
+        <span>
+          <strong>Enable X Writer</strong>
+          <small>Takes effect immediately on open X tabs</small>
+        </span>
+        <input id="enabled-toggle" type="checkbox" />
+      </label>
+    </section>
+
+    <section class="popup-card">
+      <h2>Wallpaper</h2>
+      <div class="wallpaper-preview" id="wallpaper-preview"></div>
+      <div class="popup-actions">
+        <label class="button" for="wallpaper-input">Upload image</label>
+        <input id="wallpaper-input" type="file" accept="image/*" hidden />
+        <button id="reset-wallpaper" type="button" class="button ghost">Reset to default</button>
+      </div>
+      <p class="hint">Stored locally in this browser. Nothing is uploaded.</p>
+    </section>
+
+    <footer>
+      <span>100% local · no tracking · no X API keys</span>
+    </footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

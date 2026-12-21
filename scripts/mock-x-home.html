@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Home / X</title>
+    <style>
+      html, body { margin: 0; background: #000; color: #fff; font-family: sans-serif; }
+      #react-root { min-height: 100vh; padding: 24px; }
+      .feed { max-width: 600px; }
+    </style>
+  </head>
+  <body>
+    <div id="react-root">
+      <a data-testid="AppTabBar_Profile_Link" href="/writer">Profile</a>
+      <div class="feed">
+        <div data-testid="tweetTextarea_0" contenteditable="true" role="textbox"></div>
+        <input data-testid="fileInput" type="file" />
+        <button data-testid="tweetButtonInline">Post</button>
+        <article data-testid="tweet">
+          <div data-testid="tweetText">Algorithmic feed that X Writer should hide</div>
+        </article>
+      </div>
+      <aside data-testid="sidebarColumn">Trends and who to follow</aside>
+    </div>
+    <div id="layers"></div>
+    <script>
+      const editor = document.querySelector('[data-testid="tweetTextarea_0"]');
+      const button = document.querySelector('[data-testid="tweetButtonInline"]');
+      button.addEventListener("click", () => {
+        const text = editor.innerText;
+        editor.innerText = "";
+        const article = document.createElement("article");
+        article.setAttribute("data-testid", "tweet");
+        article.innerHTML =
+          '<a href="/writer/status/4242">status</a><div data-testid="tweetText"></div><time datetime="2026-12-21T09:00:00.000Z"></time>';
+        article.querySelector('[data-testid="tweetText"]').textContent = text;
+        document.querySelector(".feed").appendChild(article);
+      });
+    </script>
+  </body>
+</html>
+
