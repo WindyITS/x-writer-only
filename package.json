@@ -1,0 +1,11 @@
+{
+  "name": "x-writer",
+  "version": "1.0.0",
+  "description": "Distraction-free, write-only Chrome/Brave extension for x.com",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "preview": "node scripts/capture-preview.mjs"
+  }
+}
